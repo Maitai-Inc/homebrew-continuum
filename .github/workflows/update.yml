@@ -1,9 +1,10 @@
 name: update
 # Follows PyPI: when party-continuum has a new release, test the formula for it on
-# macOS and Linux, then stage a candidate branch for human review.
+# macOS and Linux, stage a candidate branch, then publish it through a pull request
+# merged by the Maitai CI App (the only bypass actor for this branch's review rule).
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'  # off the hour, when GitHub drops fewer runs
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: render
-        run: echo "version=$(python3 .github/scripts/update_formula.py)" >> "$GITHUB_OUTPUT"
+        run: |
+          version="$(python3 .github/scripts/update_formula.py)"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
       - if: steps.render.outputs.version != ''
         uses: actions/upload-artifact@v4
         with:
@@ -48,10 +51,27 @@ jobs:
       contents: write
     env:
       VERSION: ${{ needs.check.outputs.version }}
+      # Steps cannot test secrets directly; expose only whether both are present.
+      HAS_CI_APP: ${{ secrets.MAITAI_CI_APP_ID != '' && secrets.MAITAI_CI_APP_PRIVATE_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: formula
           path: Formula
-      - run: bash .github/scripts/propose_formula.sh
+      - id: app
+        if: env.HAS_CI_APP == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.MAITAI_CI_APP_ID }}
+          private-key: ${{ secrets.MAITAI_CI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - env:
+          PUBLISH_TOKEN: ${{ steps.app.outputs.token }}
+        run: bash .github/scripts/propose_formula.sh
+      - name: Require the publisher credentials
+        if: env.HAS_CI_APP != 'true'
+        run: |
+          echo "::error::Continuum ${VERSION} was staged but not published: MAITAI_CI_APP_ID and MAITAI_CI_APP_PRIVATE_KEY must both be available to this repository."
+          exit 1
