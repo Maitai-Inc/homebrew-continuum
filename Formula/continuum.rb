@@ -4,8 +4,8 @@ class Continuum < Formula
 
   desc "Static change impact of a checkout: dependents, reach and tests to run"
   homepage "https://pypi.org/project/party-continuum/"
-  url "https://files.pythonhosted.org/packages/13/75/b5fa4cb08a90f53f32e485f8b69ed0e8ac9e040f1e8ab9d5df34098ef74c/party_continuum-0.10.33.tar.gz"
-  sha256 "44e4e7bc6a4366b9da8153738d7296137c74e79ae650ed8b347098b77d1440f3"
+  url "https://files.pythonhosted.org/packages/4c/c1/bd303761fad4180356a77a424824db5dba2004702f8fa7b3c39da4963f25/party_continuum-0.10.34.tar.gz"
+  sha256 "0ec1a84ac399025d92f5ee7aeda3e40191b6146f3d54920a100d4a3a34644e6c"
 
   depends_on "python@3.13"
 
