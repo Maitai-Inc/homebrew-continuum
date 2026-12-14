@@ -4,8 +4,8 @@ class Continuum < Formula
 
   desc "Static change impact of a checkout: dependents, reach and tests to run"
   homepage "https://pypi.org/project/party-continuum/"
-  url "https://files.pythonhosted.org/packages/9b/ee/f80c1e25001e61b7b9f7865f4a93a703192b9b0b422976200aa0bdb6ee37/party_continuum-0.10.35.tar.gz"
-  sha256 "229e83a88cdd2972fbf6d005de01a166a615e36fccd987613bf877c7c9ee87e3"
+  url "https://files.pythonhosted.org/packages/2d/33/8a5093fa7f735bc28b7fc5f40014f05362e2c3576186e4cd986341549f6c/party_continuum-0.10.36.tar.gz"
+  sha256 "a76dc2972521dc2a4e86c26e3d1ef67de62759710f753156d578fde5fc185961"
 
   depends_on "python@3.13"
 
@@ -37,6 +37,11 @@ class Continuum < Formula
   resource "idna" do
     url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
     sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
+  end
+
+  resource "PyYAML" do
+    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
+    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
   end
 
   resource "typing_extensions" do
