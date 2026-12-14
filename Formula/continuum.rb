@@ -4,8 +4,8 @@ class Continuum < Formula
 
   desc "Static change impact of a checkout: dependents, reach and tests to run"
   homepage "https://pypi.org/project/party-continuum/"
-  url "https://files.pythonhosted.org/packages/4c/c1/bd303761fad4180356a77a424824db5dba2004702f8fa7b3c39da4963f25/party_continuum-0.10.34.tar.gz"
-  sha256 "0ec1a84ac399025d92f5ee7aeda3e40191b6146f3d54920a100d4a3a34644e6c"
+  url "https://files.pythonhosted.org/packages/9b/ee/f80c1e25001e61b7b9f7865f4a93a703192b9b0b422976200aa0bdb6ee37/party_continuum-0.10.35.tar.gz"
+  sha256 "229e83a88cdd2972fbf6d005de01a166a615e36fccd987613bf877c7c9ee87e3"
 
   depends_on "python@3.13"
 
@@ -35,8 +35,8 @@ class Continuum < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "typing_extensions" do
