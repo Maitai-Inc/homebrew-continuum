@@ -4,8 +4,8 @@ class Continuum < Formula
 
   desc "Static change impact of a checkout: dependents, reach and tests to run"
   homepage "https://pypi.org/project/party-continuum/"
-  url "https://files.pythonhosted.org/packages/2d/33/8a5093fa7f735bc28b7fc5f40014f05362e2c3576186e4cd986341549f6c/party_continuum-0.10.36.tar.gz"
-  sha256 "a76dc2972521dc2a4e86c26e3d1ef67de62759710f753156d578fde5fc185961"
+  url "https://files.pythonhosted.org/packages/d5/11/d54d2b1a644e5d01e529c63e035f3afabf86b17783444be854ed9e4d2c60/party_continuum-0.10.37.tar.gz"
+  sha256 "3ba3be66b7c272466f9f314dea17eda407e27ecf762217e67da1be363e143fb6"
 
   depends_on "python@3.13"
 
@@ -40,8 +40,8 @@ class Continuum < Formula
   end
 
   resource "PyYAML" do
-    url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-    sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   resource "typing_extensions" do
