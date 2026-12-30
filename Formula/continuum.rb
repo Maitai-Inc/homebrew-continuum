@@ -4,14 +4,14 @@ class Continuum < Formula
 
   desc "Static change impact of a checkout: dependents, reach and tests to run"
   homepage "https://pypi.org/project/party-continuum/"
-  url "https://files.pythonhosted.org/packages/d1/87/25aa5eb9ed3b83fa112c0130fcf09d009e2daaacdd8771624dcd41627272/party_continuum-0.10.44.tar.gz"
-  sha256 "3f0398ce426e5585cb0126e3c929b6a106b17c1e3cefac30d7a64ac043c453c2"
+  url "https://files.pythonhosted.org/packages/36/5a/530390360ef798f3a9a985055c53e6029a7715f90a545f3740f9dc4f8fee/party_continuum-0.10.45.tar.gz"
+  sha256 "184a10799a752091c5914eaf3425a308abf1402f917b1f769446152d77f31667"
 
   depends_on "python@3.13"
 
   resource "anyio" do
-    url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
-    sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+    url "https://files.pythonhosted.org/packages/ce/19/fa55962e25ecd5e897310590262162001f34e4e3b2f411864d1da59e66e1/anyio-4.17.0.tar.gz"
+    sha256 "2515199c94f945303809de7ec0437b677bee5d6e3900542e3b2d3c437aa39a87"
   end
 
   resource "certifi" do
